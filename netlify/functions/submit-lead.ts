@@ -144,17 +144,11 @@ Firestore ID: ${leadRef.id}
     if (error instanceof ZodError) {
       return jsonResponse(400, {
         message: 'Please check the form fields and try again.',
-        stage,
       });
     }
 
-    const errorMessage =
-      error instanceof Error ? error.message : 'Unknown error';
-
     return jsonResponse(500, {
-      message: `Form failed while ${stage}.`,
-      stage,
-      error: errorMessage,
+      message: 'Something went wrong. Please call or try again.',
     });
   }
 };

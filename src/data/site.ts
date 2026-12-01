@@ -9,25 +9,19 @@ export const brand = {
 };
 
 export const nav = [
-  { label: 'Services', href: '/services' },
-  { label: 'Process', href: '/process' },
-  { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Process', href: '/process/' },
+  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'FAQ', href: '/faq/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export const services = [
-  { title: 'Website Design', slug: '/services/website-design', description: 'Fast, mobile-first websites built to make your business look credible and convert visitors into calls.', features: ['Custom page design', 'Mobile-first layout', 'SEO foundation', 'Conversion-focused CTAs'] },
-  { title: 'Website Management', slug: '/services/website-management', description: 'Ongoing updates, hosting support, maintenance, backups, and improvements so your site stays sharp.', features: ['Content updates', 'Technical maintenance', 'Performance checks', 'Monthly reporting'] },
-  { title: 'Email Marketing', slug: '/services/email-marketing', description: 'Simple email campaigns that keep your customers informed, bring people back, and support repeat sales.', features: ['Campaign setup', 'List building', 'Newsletter design', 'Basic automations'] },
-  { title: 'Google Business Profile', slug: '/services#google-business-profile', description: 'Improve how your business appears in local search with better profile content, photos, posts, and service info.', features: ['Profile audit', 'Service optimization', 'Post strategy', 'Review prompts'] },
-];
-
-export const testimonials = [
-  { quote: 'Soto Websites made the process simple and gave us a site that finally looks professional on mobile.', name: 'Local Contractor', company: 'Ventura County Service Business' },
-  { quote: 'Clear communication, fast updates, and a website we can send customers to with confidence.', name: 'Small Business Owner', company: 'Oxnard Local Business' },
-  { quote: 'The best part was not having to figure out the tech. Everything was explained in normal business terms.', name: 'Operations Manager', company: 'Service Company' },
+  { title: 'Website Design', slug: '/services/website-design/', description: 'Fast, mobile-first websites built to make your business look credible and convert visitors into calls.', features: ['Custom page design', 'Mobile-first layout', 'SEO foundation', 'Conversion-focused CTAs'] },
+  { title: 'Website Management', slug: '/services/website-management/', description: 'Ongoing updates, hosting support, maintenance, backups, and improvements so your site stays sharp.', features: ['Content updates', 'Technical maintenance', 'Performance checks', 'Monthly reporting'] },
+  { title: 'Email Marketing', slug: '/services/email-marketing/', description: 'Simple email campaigns that keep your customers informed, bring people back, and support repeat sales.', features: ['Campaign setup', 'List building', 'Newsletter design', 'Basic automations'] },
+  { title: 'Google Business Profile', slug: '/services/', description: 'Improve how your business appears in local search with better profile content, photos, posts, and service info.', features: ['Profile audit', 'Service optimization', 'Post strategy', 'Review prompts'] },
 ];
 
 export const faqs = [

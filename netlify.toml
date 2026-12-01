@@ -6,6 +6,22 @@
 [functions]
   node_bundler = "esbuild"
 
+[[redirects]]
+  from = "https://soto-websites.netlify.app/*"
+  to = "https://sotowebsites.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/testimonials/"
+  to = "/portfolio/"
+  status = 301
+
+[[redirects]]
+  from = "/testimonials"
+  to = "/portfolio/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
