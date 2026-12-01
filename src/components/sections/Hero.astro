@@ -33,11 +33,14 @@ import Button from '@/components/ui/Button.astro';
 
     <div class="card p-5 lg:p-8">
       <img
-        src="/images/hero-boy-at-computer.svg"
-        alt="A boy sitting at a desk in front of a computer"
-        width="800"
-        height="600"
-        class="h-auto w-full rounded-2xl"
+        src="/images/hero-local-cafe-1200.jpg"
+        srcset="/images/hero-local-cafe-800.jpg 800w, /images/hero-local-cafe-1200.jpg 1200w"
+        sizes="(min-width: 1024px) 560px, 100vw"
+        alt="A web designer showing a smiling café owner her website on a laptop, with palm trees and the ocean outside the window"
+        width="1200"
+        height="900"
+        fetchpriority="high"
+        class="h-auto w-full rounded-2xl object-cover"
       />
     </div>
   </div>
