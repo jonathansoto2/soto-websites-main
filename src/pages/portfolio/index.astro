@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/portfolio/ProjectCard.astro';
+import Button from '@/components/ui/Button.astro';
+import { brand } from '@/data/site';
+import { categoryNames, projectPath, visibleProjects } from '@/data/portfolio';
+
+const categories = Object.entries(categoryNames);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Soto Websites Project Portfolio',
+  url: new URL('/portfolio/', brand.url).href,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: visibleProjects.map((project, index) => ({
+      '@type': 'ListItem', position: index + 1, name: project.name,
+      url: new URL(projectPath(project), brand.url).href,
+    })),
+  },
+};
+---
+<BaseLayout title="Website & Custom Software Portfolio" description="Browse website, e-commerce, WordPress, and business software projects by Soto Websites for local businesses and organizations." schema={schema}>
+  <section class="section bg-slate-50">
+    <div class="container">
+      <p class="eyebrow mb-3">Portfolio</p>
+      <h1 class="h1 max-w-4xl">Websites and software that solve real problems</h1>
+      <p class="lead mt-5 max-w-3xl">Explore client projects, website concepts, and custom tools. Each project explains what it does, who it’s for, and how a similar solution could help your business.</p>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <label class="font-bold text-slate-800" for="project-category">Filter by category</label>
+        <select class="focus-ring w-full max-w-xs rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900" id="project-category">
+          <option value="">All projects</option>
+          {categories.map(([key, label]) => <option value={key}>{label}</option>)}
+        </select>
+        <p class="text-sm text-slate-600" id="project-count" role="status">{visibleProjects.length} projects</p>
+      </div>
+      <h2 class="sr-only">Projects</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-2" id="project-grid">
+        {visibleProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+      <p id="no-projects" class="mt-5 rounded-xl border border-slate-200 bg-white p-5" hidden>There are no projects in this category yet.</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <Button href="/demos/" variant="secondary">Explore Demonstrations</Button>
+        <Button href="/contact/">Discuss Your Project</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#project-category');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-project-card]')];
+  const status = document.querySelector('#project-count');
+  const empty = document.querySelector<HTMLElement>('#no-projects');
+  if (select && status && empty) {
+    const update = () => {
+      let count = 0;
+      for (const card of cards) {
+        const matches = !select.value || card.dataset.categories?.split(' ').includes(select.value);
+        card.hidden = !matches;
+        if (matches) count++;
+      }
+      status.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
+      empty.hidden = count !== 0;
+    };
+    const linked = new URLSearchParams(location.search).get('category');
+    if (linked && [...select.options].some((option) => option.value === linked)) select.value = linked;
+    select.addEventListener('change', update);
+    update();
+  }
+</script>

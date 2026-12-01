@@ -14,13 +14,15 @@ import SectionHeader from '@/components/sections/SectionHeader.astro';
 import { localBusinessSchema } from '@/lib/seo/schema';
 ---
 <BaseLayout
-  title="Website Design & Management for Local Businesses | Soto Websites"
-  description="Soto Websites handles domains, hosting, website design, page content, and SEO for local businesses. Get help launching your site and keeping it up to date."
+  title="Websites, Software & Business Automation | Soto Websites"
+  description="Soto Websites builds and manages websites, custom software, online stores, and business automations for Ventura County businesses, with SEO and AEO support."
   schema={localBusinessSchema}
 >
   <Hero />
 
   <WebsiteServices />
+
+  <PortfolioShowcase />
 
   <ServicesGrid />
 
@@ -60,8 +62,6 @@ import { localBusinessSchema } from '@/lib/seo/schema';
       </div>
     </div>
   </section>
-
-  <PortfolioShowcase />
 
   <FAQList />
   <CTA />

@@ -3,6 +3,8 @@ node_modules/
 
 # build output
 dist/
+dist-review/
+dist-portfolio-review/
 .netlify/
 
 # environment variables
