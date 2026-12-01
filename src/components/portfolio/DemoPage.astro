@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import ProjectDemo from '@/components/portfolio/demos/ProjectDemo.astro';
+import { demoPath, projectPath, visibleProjects, type DemoKind, type Project } from '@/data/portfolio';
+
+export function getStaticPaths() {
+  return visibleProjects.flatMap((project) => project.demoKind && demoPath(project) === `/demos/${project.slug}/`
+    ? [{ params: { slug: project.slug }, props: { project, kind: project.demoKind } }]
+    : []);
+}
+const { project, kind } = Astro.props as { project: Project; kind: DemoKind };
+---
+<BaseLayout title={`${project.name} Interactive Demo`} description={`Try a fictional workflow for the ${project.name} project by Soto Websites.`} noindex={true}>
+  <div class="container pt-8">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap gap-4 text-sm font-bold text-blue-800">
+      <a class="underline underline-offset-4" href="/demos/">Demonstration Center</a>
+      <a class="underline underline-offset-4" href={projectPath(project)}>View Project</a>
+    </nav>
+  </div>
+  <ProjectDemo kind={kind} />
+  <div class="container pb-12"><Button href="/contact/" variant="secondary">Discuss Your Project</Button></div>
+</BaseLayout>

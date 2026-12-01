@@ -1,0 +1,185 @@
+.project-demo {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+  --demo-navy: #0f172a;
+  --demo-slate: #475569;
+  --demo-blue: #1d4ed8;
+  --demo-border: #dbe4ef;
+}
+
+.project-demo [hidden] { display: none !important; }
+
+.project-demo .demo-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-bottom: 2rem;
+}
+
+.project-demo h1 {
+  margin: .45rem 0 .8rem;
+  font-size: clamp(2rem, 4.8vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  color: var(--demo-navy);
+  text-wrap: balance;
+}
+
+.project-demo .demo-disclosure {
+  padding: 1rem 1.15rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 1rem;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.project-demo .demo-disclosure p { margin-top: .3rem; }
+
+.project-demo .demo-console {
+  padding: clamp(.85rem, 2.5vw, 2rem);
+  border: 1px solid var(--demo-border);
+  border-radius: 1.65rem;
+  background: #eef4fb;
+}
+
+.project-demo .demo-toolbar, .project-demo .demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+
+.project-demo .demo-toolbar { justify-content: space-between; gap: .9rem; }
+
+.project-demo .demo-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding: .25rem;
+  border: 1px solid var(--demo-border);
+  border-radius: .9rem;
+  background: white;
+}
+
+.project-demo .demo-button, .project-demo .demo-switcher button {
+  display: inline-grid;
+  min-height: 2.75rem;
+  place-items: center;
+  padding: .55rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.project-demo .demo-switcher button { color: var(--demo-slate); }
+.project-demo .demo-switcher button:hover { background: #f1f5f9; }
+.project-demo .demo-switcher button[aria-pressed="true"] { color: white; background: var(--demo-navy); }
+.project-demo .demo-primary { color: white; background: var(--demo-blue); }
+.project-demo .demo-primary:hover { background: #1e40af; }
+.project-demo .demo-quiet { border-color: var(--demo-border); background: white; color: var(--demo-navy); }
+.project-demo .demo-quiet:hover { border-color: #93c5fd; background: #eff6ff; }
+.project-demo .demo-small { font-size: .87rem; }
+.project-demo :is(button, input, select):focus-visible { outline: 2px solid var(--demo-blue); outline-offset: 3px; }
+
+.project-demo .demo-status {
+  min-height: 1.55rem;
+  margin: .8rem 0;
+  color: #1e3a8a;
+  font-size: .94rem;
+  font-weight: 650;
+}
+
+.project-demo .demo-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+  align-items: start;
+  gap: clamp(.85rem, 2vw, 1.35rem);
+}
+
+.project-demo .demo-staff { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.project-demo .demo-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--demo-border);
+  border-radius: 1.25rem;
+  background: white;
+}
+
+.project-demo .demo-context { background: #f8fbff; }
+.project-demo .demo-label { color: #1e40af; font-size: .83rem; font-weight: 750; }
+.project-demo .demo-card h2 { margin: .25rem 0 .75rem; color: var(--demo-navy); font-size: 1.55rem; font-weight: 850; line-height: 1.2; }
+.project-demo .demo-card h3 { margin-bottom: .5rem; color: var(--demo-navy); font-size: 1.05rem; font-weight: 750; }
+.project-demo :is(.demo-help, .demo-context p:not(.demo-label), .demo-empty) { color: var(--demo-slate); line-height: 1.55; }
+.project-demo .demo-context p + p { margin-top: .75rem; }
+.project-demo .demo-empty { padding: .85rem; border-radius: .6rem; background: #f1f5f9; }
+.project-demo .demo-clock { margin-top: .7rem; color: #1e40af; font-weight: 700; }
+
+.project-demo .demo-form { display: grid; justify-items: start; gap: .45rem; margin-top: .9rem; }
+.project-demo .demo-form label { color: var(--demo-navy); font-size: .9rem; font-weight: 700; }
+.project-demo .demo-form :is(input, select) {
+  width: 100%;
+  min-height: 2.8rem;
+  max-width: 100%;
+  padding: .5rem .75rem;
+  margin-bottom: .4rem;
+  border: 1px solid #aab9ce;
+  border-radius: .6rem;
+  background: #fff;
+  color: var(--demo-navy);
+}
+.project-demo .demo-form select:disabled { color: var(--demo-slate); background: #f1f5f9; }
+.project-demo .demo-next { margin-top: 1.1rem; }
+.project-demo .demo-account-help { margin-top: .55rem; }
+
+.project-demo .demo-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .55rem .75rem;
+  padding-block: .8rem;
+  border-bottom: 1px solid var(--demo-border);
+}
+.project-demo .demo-record:last-child { border-bottom: 0; }
+.project-demo .demo-record-main { flex: 1 1 13rem; color: var(--demo-navy); }
+.project-demo .demo-record p { color: var(--demo-slate); font-size: .9rem; }
+.project-demo .demo-record .demo-record-note { color: var(--demo-navy); margin-top: .4rem; overflow-wrap: anywhere; }
+.project-demo .demo-record .demo-form { margin-top: 0; }
+.project-demo .demo-badge {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: .14rem .52rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: .82rem;
+  font-weight: 750;
+}
+
+.project-demo .demo-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: .5rem;
+  margin: .6rem 0 1.15rem;
+}
+.project-demo .demo-stats div { padding: .65rem; border-radius: .7rem; background: #eff6ff; color: #1e3a8a; }
+.project-demo .demo-stats dt { font-size: .85rem; font-weight: 650; }
+.project-demo .demo-stats dd { margin-top: .15rem; font-size: 1.35rem; font-weight: 850; }
+
+@media (max-width: 48rem) {
+  .project-demo :is(.demo-intro, .demo-view, .demo-staff) { grid-template-columns: minmax(0, 1fr); }
+  .project-demo .demo-intro { row-gap: 1rem; }
+}
+
+@media (max-width: 24rem) {
+  .project-demo .demo-toolbar { align-items: flex-start; flex-direction: column; }
+  .project-demo .demo-switcher { width: 100%; }
+  .project-demo .demo-switcher button { flex: 1 1 auto; }
+}

@@ -1,0 +1,208 @@
+---
+import { demoCopy, type DemoKind } from './fixtures';
+import './demo.css';
+
+interface Props { kind: DemoKind; }
+const { kind } = Astro.props;
+const copy = demoCopy[kind];
+---
+
+<section class="container project-demo" data-project-demo={kind} aria-labelledby="demo-title">
+  <header class="demo-intro">
+    <div>
+      <p class="eyebrow">Interactive demonstration</p>
+      <h1 id="demo-title">{copy.title}</h1>
+      <p class="lead">{copy.description}</p>
+    </div>
+    <aside class="demo-disclosure">
+      <strong>Fictional data only</strong>
+      <p>Changes stay on this page until you reload or reset. This simulation cannot send a message, take payment, or update a live system.</p>
+    </aside>
+  </header>
+
+  <noscript><p class="demo-disclosure">Enable JavaScript to try the interactive demonstration.</p></noscript>
+  <div class="demo-console" data-demo-ready hidden>
+    <div class="demo-toolbar">
+      <div class="demo-switcher" role="group" aria-label="Choose a demo view">
+        <button type="button" data-role="visitor" aria-controls="demo-visitor" aria-pressed="true">{copy.visitorTab}</button>
+        <button type="button" data-role="staff" aria-controls="demo-staff" aria-pressed="false">{copy.staffTab}</button>
+      </div>
+      <button class="demo-button demo-quiet" type="button" data-reset>Reset demo</button>
+    </div>
+    <p class="demo-status" data-status role="status"></p>
+
+    <div class="demo-view" id="demo-visitor" data-view="visitor">
+      {kind === 'attendance' && (
+        <>
+          <section class="demo-card">
+            <p class="demo-label">Participant check-in</p>
+            <h2>Clock in or out</h2>
+            <p class="demo-help">Use sample ID <strong>6001</strong> for a returning participant or <strong>6003</strong> for first-time registration.</p>
+            <p class="demo-clock" data-slot="attendance-clock"></p>
+            <form data-action="attendance-start" method="dialog" class="demo-form">
+              <label for="demo-participant-id">Sample identification number</label>
+              <input id="demo-participant-id" name="participant" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="6003" autocomplete="off" required />
+              <div class="demo-actions">
+                <button class="demo-button demo-primary" type="submit" name="intent" value="in">Clock in</button>
+                <button class="demo-button demo-quiet" type="submit" name="intent" value="out">Clock out</button>
+              </div>
+            </form>
+            <form data-action="attendance-register" method="dialog" class="demo-form demo-next" hidden>
+              <p>First visit for ID 6003. Select the fictional participant to register and clock in.</p>
+              <label for="demo-participant-profile">Sample participant</label>
+              <select id="demo-participant-profile" name="profile" required>
+                <option value="">Choose a sample profile</option><option value="6003">Morgan Rivers</option>
+              </select>
+              <button class="demo-button demo-primary" type="submit">Register and clock in</button>
+            </form>
+            <form data-action="attendance-finish" method="dialog" class="demo-form demo-next" hidden>
+              <label for="demo-work">What did you work on?</label>
+              <select id="demo-work" name="contribution" required>
+                <option value="">Choose a sample contribution</option>
+                <option>Assembled and tested the sample build.</option>
+                <option>Updated the workshop inventory and labeled new parts.</option>
+                <option>Organized tools and documented the next steps.</option>
+              </select>
+              <button class="demo-button demo-primary" type="submit">Submit and clock out</button>
+            </form>
+          </section>
+          <section class="demo-card demo-context">
+            <p class="demo-label">Try the staff view</p>
+            <h2>Follow the same record</h2>
+            <p>Switch to the Staff dashboard after clocking in. You’ll see the open session. Return here to clock out, then look for the completed hours and contribution in the report.</p>
+            <p>The demonstration uses a simulated Pacific clock and advances it by 45 minutes when you clock out.</p>
+          </section>
+        </>
+      )}
+
+      {kind === 'appointments' && (
+        <>
+          <section class="demo-card">
+            <p class="demo-label">Client booking</p>
+            <h2>Book a sample appointment</h2>
+            <p class="demo-help">Use a fictional client profile to see available times and try the booking flow.</p>
+            <form data-action="booking" method="dialog" class="demo-form">
+              <label for="demo-client">Sample client profile</label>
+              <select id="demo-client" name="client" required><option value="">Choose a sample profile</option></select>
+              <label for="demo-preparer">Sample tax preparer</label>
+              <select id="demo-preparer" name="preparer" required>
+                <option value="">Choose a tax preparer</option>
+                <option value="harper">Taylor Harper</option><option value="park">Avery Park</option>
+              </select>
+              <label for="demo-slot">Available appointment</label>
+              <select id="demo-slot" name="slot" required disabled><option value="">Choose a preparer first</option></select>
+              <button class="demo-button demo-primary" type="submit">Book sample appointment</button>
+            </form>
+          </section>
+          <section class="demo-card">
+            <p class="demo-label">Client portal</p>
+            <h2>Appointment history</h2>
+            <div data-slot="portal-history"></div>
+            <div class="demo-next">
+              <button class="demo-button demo-quiet" type="button" data-register-client>Register fictional client</button>
+              <p class="demo-help demo-account-help" data-slot="client-account">Staff can review the sample registration in their dashboard.</p>
+            </div>
+          </section>
+        </>
+      )}
+
+      {kind === 'orders' && (
+        <>
+          <section class="demo-card">
+            <p class="demo-label">Sample catalog</p>
+            <h2>Place a sample order</h2>
+            <p class="demo-help">Explore fictional items and see what happens after an order is placed.</p>
+            <form data-action="order" method="dialog" class="demo-form">
+              <label for="demo-product">Product</label>
+              <select id="demo-product" name="product" required><option value="">Choose a product</option></select>
+              <label for="demo-quantity">Quantity</label>
+              <input id="demo-quantity" name="quantity" type="number" min="1" max="5" value="1" required />
+              <button class="demo-button demo-primary" type="submit">Place sample order</button>
+            </form>
+            <div class="demo-next" data-slot="order-history"></div>
+          </section>
+          <section class="demo-card">
+            <p class="demo-label">Custom printing</p>
+            <h2>Request a sample quote</h2>
+            <p class="demo-help">Choose a sample request to see how a made-to-order product reaches the staff queue.</p>
+            <form data-action="quote" method="dialog" class="demo-form">
+              <label for="demo-print-request">Fictional print request</label>
+              <select id="demo-print-request" name="request" required>
+                <option value="">Choose a print request</option>
+                <option>Six blue cable clips for a workshop</option>
+                <option>A custom desktop parts tray</option>
+              </select>
+              <button class="demo-button demo-primary" type="submit">Send sample quote request</button>
+            </form>
+          </section>
+        </>
+      )}
+    </div>
+
+    <div class="demo-view demo-staff" id="demo-staff" data-view="staff" hidden>
+      {kind === 'attendance' && (
+        <>
+          <section class="demo-card">
+            <p class="demo-label">Staff dashboard</p>
+            <h2>Attendance at a glance</h2>
+            <dl class="demo-stats" data-slot="attendance-stats"></dl>
+            <h3>Clocked in now</h3>
+            <div data-slot="attendance-active"></div>
+          </section>
+          <section class="demo-card">
+            <p class="demo-label">Attendance reports</p>
+            <h2>Hours and activity</h2>
+            <div class="demo-form">
+              <label for="demo-period">Reporting period</label>
+              <select id="demo-period" data-period><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select>
+            </div>
+            <div class="demo-next" data-slot="attendance-report"></div>
+          </section>
+        </>
+      )}
+
+      {kind === 'appointments' && (
+        <>
+          <section class="demo-card">
+            <p class="demo-label">Staff dashboard</p>
+            <h2>Manage appointments</h2>
+            <div data-slot="appointments"></div>
+          </section>
+          <section class="demo-card">
+            <p class="demo-label">Employee availability</p>
+            <h2>Manage open times</h2>
+            <p class="demo-help">Open or close an unbooked time. The client view updates immediately.</p>
+            <div data-slot="availability"></div>
+          </section>
+          <section class="demo-card">
+            <p class="demo-label">Client accounts</p>
+            <h2>Review client profiles</h2>
+            <div data-slot="client-profiles"></div>
+          </section>
+        </>
+      )}
+
+      {kind === 'orders' && (
+        <>
+          <section class="demo-card">
+            <p class="demo-label">Order management</p>
+            <h2>Orders and print requests</h2>
+            <div data-slot="orders"></div>
+          </section>
+          <section class="demo-card">
+            <p class="demo-label">Inventory</p>
+            <h2>Sample stock levels</h2>
+            <p class="demo-help">Placing a sample catalog order decreases the quantity shown here.</p>
+            <div data-slot="inventory"></div>
+          </section>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountDemo } from './demo';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-project-demo]')) mountDemo(root);
+</script>

@@ -1,6 +1,16 @@
 {
   "projects": [
+    "palmers-income-tax",
     "yocum-insulation",
-    "pizza-restaurant"
+    "pizza-restaurant",
+    "attendance-management",
+    "college-ready-baseball",
+    "thunder-vikes-robotics",
+    "3d-printing-store"
+  ],
+  "interactiveDemos": [
+    "palmers-income-tax",
+    "attendance-management",
+    "3d-printing-store"
   ]
 }

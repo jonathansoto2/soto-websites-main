@@ -21,10 +21,18 @@ const screenshots = {
     `;
   },
 };
+const demoRoutes = {
+  name: 'soto-portfolio-demo-routes',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => {
+      if (release.interactiveDemos.length) injectRoute({ pattern: '/demos/[slug]', entrypoint: './src/components/portfolio/DemoPage.astro' });
+    },
+  },
+};
 export default defineConfig({
   site: 'https://sotowebsites.com',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/blog/' })],
+  integrations: [demoRoutes, sitemap({ filter: (page) => { const route = new URL(page).pathname; return route !== '/blog/' && !/^\/demos\/[^/]+/.test(route); } })],
   vite: { plugins: [tailwindcss(), screenshots] },
   output: 'static',
 });

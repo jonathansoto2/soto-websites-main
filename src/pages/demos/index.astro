@@ -3,20 +3,21 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import { demoPath, projectPath, visibleProjects } from '@/data/portfolio';
 const demonstrations = visibleProjects.filter((project) => demoPath(project));
+const hasSoftware = demonstrations.some((project) => project.demoKind);
 ---
-<BaseLayout title="Website & Software Demonstrations" description="Browse a live restaurant website concept and see how a digital menu can help customers find what they need.">
+<BaseLayout title="Website & Software Demonstrations" description={hasSoftware ? 'Try a restaurant website or explore sample customer and staff workflows from Soto Websites projects.' : 'Browse a live restaurant website concept and see how a digital menu can help customers find what they need.'}>
   <section class="section bg-slate-50">
     <div class="container">
       <p class="eyebrow mb-3">Demonstration Center</p>
-      <h1 class="h1 max-w-4xl">Explore a live website concept</h1>
-      <p class="lead mt-5 max-w-3xl">Try the live restaurant concept and see how diners can browse the menu and find restaurant details from a phone or computer.</p>
+      <h1 class="h1 max-w-4xl">{hasSoftware ? 'Try the customer and staff experience' : 'Explore a live website concept'}</h1>
+      <p class="lead mt-5 max-w-3xl">{hasSoftware ? 'Browse a website concept or step through a customer or staff task. The Soto software demos use fictional records and include a reset button.' : 'Try the live restaurant concept and see how diners can browse the menu and find restaurant details from a phone or computer.'}</p>
       <div class="mt-9 grid gap-5 md:grid-cols-2">
         {demonstrations.map((project) => <article class="card flex flex-col p-6">
-          <p class="text-sm font-bold text-blue-800">Live website concept</p>
+          <p class="text-sm font-bold text-blue-800">{project.demoKind ? 'Interactive simulation' : 'Live website concept'}</p>
           <h2 class="h3 mt-2">{project.name}</h2>
           <p class="mt-3 leading-7 text-slate-700">{project.shortDescription}</p>
           <div class="mt-auto flex flex-wrap gap-2 pt-5">
-            <Button href={demoPath(project)}>Explore Live Demo</Button>
+            <Button href={demoPath(project)}>{project.demoKind ? 'Open Demonstration' : 'Explore Live Demo'}</Button>
             <Button href={projectPath(project)} variant="secondary">View Project</Button>
           </div>
         </article>)}
