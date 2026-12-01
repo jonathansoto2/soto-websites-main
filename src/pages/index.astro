@@ -2,6 +2,7 @@
 // Testing GitHub push from this PC.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/sections/Hero.astro';
+import WebsiteServices from '@/components/sections/WebsiteServices.astro';
 import ServicesGrid from '@/components/sections/ServicesGrid.astro';
 import CalendlySection from '@/components/sections/CalendlySection.astro';
 import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
@@ -14,11 +15,13 @@ import SectionHeader from '@/components/sections/SectionHeader.astro';
 import { localBusinessSchema } from '@/lib/seo/schema';
 ---
 <BaseLayout
-  title="Soto Websites | Affordable Websites for Local Businesses"
-  description="Professional small business websites starting at $349. Website design, redesign, scheduling, forms, automation, search setup, and ongoing website management."
+  title="Website Design & Management for Local Businesses | Soto Websites"
+  description="Soto Websites handles domains, hosting, website design, page content, and SEO for local businesses. Get help launching your site and keeping it up to date."
   schema={localBusinessSchema}
 >
   <Hero />
+
+  <WebsiteServices />
 
   <ServicesGrid />
 
@@ -59,52 +62,7 @@ import { localBusinessSchema } from '@/lib/seo/schema';
     </div>
   </section>
 
-<PortfolioShowcase />
-
- <section class="section bg-slate-950 text-white">
-    <div class="container grid gap-10 lg:grid-cols-3">
-      <div class="lg:col-span-1">
-        <p class="eyebrow mb-3 text-blue-200">Why it matters</p>
-        <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
-          Your website should make running your business easier.
-        </h2>
-      </div>
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:col-span-2">
-        <div>
-          <h3 class="font-bold">Make a strong first impression</h3>
-          <p class="mt-2 text-slate-300">
-            Customers often look at your website before they call. A professional site helps your
-            business look established, trustworthy, and easy to work with.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-bold">Turn visitors into customers</h3>
-          <p class="mt-2 text-slate-300">
-            Clear calls to action, quote forms, phone buttons, and appointment scheduling make it
-            easier for potential customers to take the next step.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-bold">Be easier to understand online</h3>
-          <p class="mt-2 text-slate-300">
-            Your website can be structured so Google and AI-powered search tools can clearly
-            understand your business, services, location, and contact information.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-bold">Stop worrying about website maintenance</h3>
-          <p class="mt-2 text-slate-300">
-            With monthly management, I can handle updates, hosting, content changes, forms,
-            integrations, analytics, and keeping the site working while you focus on your business.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PortfolioShowcase />
 
   <FAQList />
   <CTA />
