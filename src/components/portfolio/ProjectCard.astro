@@ -33,7 +33,7 @@ const demo = demoPath(project);
     <p class="mt-2 leading-7 text-slate-700">{project.shortDescription}</p>
     <ProjectServices project={project} />
     {(demo || project.liveUrl) && <div class="project-actions">
-      <Button href={demo ?? project.liveUrl}>{project.exampleLabel}</Button>
+      <Button href={demo ?? project.liveUrl}>{demo || !project.demoKind ? project.exampleLabel : 'Visit the website'}</Button>
     </div>}
   </div>
 </article>

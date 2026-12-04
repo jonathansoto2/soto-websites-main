@@ -44,7 +44,7 @@ const schema = {
           <ProjectServices project={project} />
           <div class="mt-6 flex flex-wrap gap-3">
             {demo && <Button href={demo}>{project.exampleLabel}</Button>}
-            {project.liveUrl && <Button href={project.liveUrl} variant="secondary">{demo ? 'Visit the live website' : project.exampleLabel}</Button>}
+            {project.liveUrl && <Button href={project.liveUrl} variant="secondary">{demo || project.demoKind ? 'Visit the live website' : project.exampleLabel}</Button>}
             <Button href="/contact/" variant="secondary">Ask me about this service</Button>
           </div>
         </div>
