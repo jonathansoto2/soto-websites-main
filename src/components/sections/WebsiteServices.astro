@@ -2,30 +2,12 @@
 import Button from '@/components/ui/Button.astro';
 
 const websiteServices = [
-  {
-    title: 'Domain & hosting',
-    description: 'I help you choose a web address, find the right hosting, and connect the two. Already have a domain? I can work with it.',
-  },
-  {
-    title: 'Pages & content',
-    description: 'I plan, write, and build the pages your business needs, from your homepage to service and contact pages that are easy to use on a phone.',
-  },
-  {
-    title: 'Forms & booking',
-    description: 'I can set up quote forms, click-to-call buttons, or appointment booking so customers have an easy way to reach you.',
-  },
-  {
-    title: 'Search visibility (SEO)',
-    description: 'I set up page titles, descriptions, and local business information to help Google understand what you offer and where you work.',
-  },
-  {
-    title: 'Analytics & improvements',
-    description: 'I can set up analytics to see which pages people visit and use that information to decide what to improve.',
-  },
-  {
-    title: 'Updates & maintenance',
-    description: 'With monthly management, I can update hours and services, check that forms work, and take care of backups and performance checks.',
-  },
+  { title: 'Websites & hosting', description: 'I help you choose a domain, set up hosting, and build or update your pages.' },
+  { title: 'Google & advertising', description: 'I handle SEO, Google Business Profile, sales emails, and Facebook and Instagram ads.' },
+  { title: 'Online stores & payments', description: 'I set up products, sizes, and checkout so customers can pay online.' },
+  { title: 'Restaurant ordering', description: 'I put your menu and photos online and set up pickup orders.' },
+  { title: 'Booking & paperwork', description: 'I connect forms, calendars, and email so you can stop entering the same details twice.' },
+  { title: 'Website care & backups', description: 'I maintain your site, check backups, and track which pages customers use.' },
 ];
 ---
 
@@ -43,7 +25,7 @@ const websiteServices = [
     </ul>
 
     <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <p class="max-w-2xl leading-7 text-slate-300">Need to sell products, take pickup orders, or spend less time on paperwork? <a class="font-bold text-white underline underline-offset-4" href="/services/">See how I can help your business.</a></p>
+      <p class="max-w-2xl leading-7 text-slate-300"><a class="font-bold text-white underline underline-offset-4" href="/services/">See all services</a></p>
       <Button href="/contact/" variant="secondary">Get a Free Website Review</Button>
     </div>
   </div>

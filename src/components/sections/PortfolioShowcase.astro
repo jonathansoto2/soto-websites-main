@@ -8,16 +8,13 @@ const featured = visibleProjects.filter((project) => project.featured);
 <section class="section bg-slate-50" id="work" aria-labelledby="work-heading">
   <div class="container">
     <div class="mb-9 max-w-3xl">
-      <p class="eyebrow mb-3">Project showcase</p>
       <h2 class="h2" id="work-heading">Explore my work</h2>
-      <p class="lead mt-4">Here are a few projects I’ve worked on. Take a look at how customers request an estimate, book an appointment, or place an order.</p>
     </div>
     <div class="grid gap-6 md:grid-cols-2">
       {featured.map((project) => <ProjectCard project={project} />)}
     </div>
     <div class="mt-8 flex flex-wrap gap-3">
-      <Button href="/portfolio/">View All Projects</Button>
-      <Button href="/demos/" variant="secondary">Explore Demonstrations</Button>
+      <Button href="/portfolio/">See all examples</Button>
     </div>
   </div>
 </section>

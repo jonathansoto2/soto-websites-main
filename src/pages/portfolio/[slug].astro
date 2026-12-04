@@ -3,7 +3,8 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import { brand } from '@/data/site';
-import { categoryNames, demoPath, projectPath, relatedServiceInfo, visibleProjects, type Project } from '@/data/portfolio';
+import ProjectServices from "@/components/portfolio/ProjectServices.astro";
+import { demoPath, projectPath, visibleProjects, type Project } from '@/data/portfolio';
 import { screenshot, walkthroughVideo } from '@/lib/portfolio-media';
 
 export function getStaticPaths() {
@@ -37,44 +38,23 @@ const schema = {
       <nav class="mb-7 text-sm" aria-label="Breadcrumb"><a href="/portfolio/" class="font-bold text-blue-800 underline underline-offset-4">Portfolio</a></nav>
       <div class="grid items-start gap-10 lg:grid-cols-[1fr_.85fr]">
         <div>
-          <p class="eyebrow mb-3">{project.industry}</p>
+          <p class="eyebrow mb-3">{project.status}</p>
           <h1 class="h1">{project.name}</h1>
-          <p class="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
-            <span class="rounded-full bg-blue-100 px-3 py-1 text-blue-950">{project.classification}</span>
-            <span class="rounded-full bg-slate-200 px-3 py-1 text-slate-800">{project.status}</span>
-          </p>
           <p class="lead mt-5">{project.shortDescription}</p>
+          <ProjectServices project={project} />
           <div class="mt-6 flex flex-wrap gap-3">
-            {demo && <Button href={demo}>{project.demoUrl ? 'Explore Live Demo' : 'Explore Demo'}</Button>}
-            {project.liveUrl && <Button href={project.liveUrl} variant="secondary">Live Website</Button>}
-            <Button href="/contact/" variant="secondary">Discuss Your Project</Button>
+            {demo && <Button href={demo}>{project.exampleLabel}</Button>}
+            {project.liveUrl && <Button href={project.liveUrl} variant="secondary">{demo ? 'Visit the live website' : project.exampleLabel}</Button>}
+            <Button href="/contact/" variant="secondary">Ask me about this service</Button>
           </div>
         </div>
         {desktop && <figure class="card overflow-hidden"><Image src={desktop} width={1000} alt={project.desktopAlt} widths={[500, 800, 1000]} sizes="(min-width: 1024px) 43vw, 95vw" decoding="async" /><figcaption class="border-t border-slate-200 px-4 py-3 text-sm text-slate-600">Desktop preview</figcaption></figure>}
       </div>
     </div>
   </section>
-  <section class="section bg-white !pt-12">
+  {(mobile || video || project.videoUrl || project.gallery?.length) && <section class="section bg-white !pt-12">
     <div class="container grid items-start gap-10 lg:grid-cols-[1fr_.42fr]">
       <div class="space-y-8">
-        <div>
-          <h2 class="h2">The business problem</h2>
-          <p class="lead mt-4">{project.problem}</p>
-        </div>
-        <div>
-          <h2 class="h3">The solution</h2>
-          <p class="mt-3 leading-7 text-slate-700">{project.fullDescription}</p>
-        </div>
-        {project.features.length > 0 && <div>
-          <h2 class="h3">Features and how they help</h2>
-          <dl class="mt-4 grid gap-3 sm:grid-cols-2">
-            {project.features.map((feature) => <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4"><dt class="font-bold text-slate-950">{feature.title}</dt><dd class="mt-2 leading-7 text-slate-700">{feature.benefit}</dd></div>)}
-          </dl>
-        </div>}
-        <div>
-          <h2 class="h3">Intended business benefits</h2>
-          <ul class="mt-3 list-disc space-y-2 pl-6 text-slate-700">{project.benefits.map((benefit) => <li>{benefit}</li>)}</ul>
-        </div>
         {!!project.gallery?.length && <div>
           <h2 class="h3">Feature walkthrough</h2>
           <div class="mt-4 grid gap-4 sm:grid-cols-2">
@@ -95,24 +75,7 @@ const schema = {
       </div>
       <aside class="space-y-5">
         {mobile && <figure class="card mx-auto max-w-80 overflow-hidden"><Image src={mobile} alt={project.mobileAlt} widths={[220, 330]} sizes="(min-width: 1024px) 260px, 80vw" loading="lazy" decoding="async" /><figcaption class="border-t border-slate-200 px-4 py-3 text-sm text-slate-600">Mobile preview</figcaption></figure>}
-        <div class="card p-5">
-          <h2 class="h3">Project details</h2>
-          <p class="mt-3 text-sm leading-6 text-slate-700">{project.categories.map((category) => categoryNames[category]).join(' · ')}</p>
-          {project.technologies.length > 0 && <p class="mt-2 text-sm leading-6 text-slate-700">{project.technologies.join(' · ')}</p>}
-          <h3 class="mt-5 font-bold text-slate-950">Related services</h3>
-          <ul class="mt-2 space-y-2">{project.relatedServices.map((service) => {
-            const match = relatedServiceInfo[service];
-            return match && <li><a href={match.href} class="focus-ring rounded-xs font-semibold text-blue-800 underline underline-offset-4">{match.title}</a></li>;
-          })}</ul>
-        </div>
       </aside>
     </div>
-  </section>
-  <section class="section bg-blue-50">
-    <div class="container">
-      <h2 class="h2">Want something similar for your business?</h2>
-      <p class="lead mt-4 max-w-2xl">Tell me which part of this project would help you and what your customers or staff need to do.</p>
-      <div class="mt-6"><Button href="/contact/">Request a Custom Solution</Button></div>
-    </div>
-  </section>
+  </section>}
 </BaseLayout>

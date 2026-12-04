@@ -2,21 +2,22 @@
 import { demoCopy, type DemoKind } from './fixtures';
 import './demo.css';
 
-interface Props { kind: DemoKind; }
-const { kind } = Astro.props;
+interface Props { kind: DemoKind; title: string; services: string[]; }
+const { kind, title, services } = Astro.props;
 const copy = demoCopy[kind];
 ---
 
 <section class="container project-demo" data-project-demo={kind} aria-labelledby="demo-title">
   <header class="demo-intro">
     <div>
-      <p class="eyebrow">Interactive demonstration</p>
-      <h1 id="demo-title">{copy.title}</h1>
-      <p class="lead">{copy.description}</p>
+      <h1 id="demo-title">{title}</h1>
+      <ul class="flex flex-wrap gap-2" aria-label="Services shown">
+        {services.map((service) => <li class="rounded-lg bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-900">{service}</li>)}
+      </ul>
     </div>
     <aside class="demo-disclosure">
-      <strong>Fictional data only</strong>
-      <p>Changes stay on this page until you reload or reset. This simulation cannot send a message, take payment, or update a live system.</p>
+      <strong>Sample data only</strong>
+      <p>Try both views. Reload or reset to clear your changes. All activity stays in this demo.</p>
     </aside>
   </header>
 

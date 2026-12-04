@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import ProjectDemo from '@/components/portfolio/demos/ProjectDemo.astro';
+import { demoCopy } from './demos/fixtures';
 import { demoPath, projectPath, visibleProjects, type DemoKind, type Project } from '@/data/portfolio';
 
 export function getStaticPaths() {
@@ -11,13 +12,13 @@ export function getStaticPaths() {
 }
 const { project, kind } = Astro.props as { project: Project; kind: DemoKind };
 ---
-<BaseLayout title={`${project.name} Interactive Demo`} description={`Try a fictional workflow for the ${project.name} project by Soto Websites.`} noindex={true}>
+<BaseLayout title={demoCopy[kind].title} description={demoCopy[kind].description} noindex={true}>
   <div class="container pt-8">
     <nav aria-label="Breadcrumb" class="flex flex-wrap gap-4 text-sm font-bold text-blue-800">
-      <a class="underline underline-offset-4" href="/demos/">Demonstration Center</a>
-      <a class="underline underline-offset-4" href={projectPath(project)}>View Project</a>
+      <a class="underline underline-offset-4" href="/demos/">All examples</a>
+      <a class="underline underline-offset-4" href={projectPath(project)}>{project.name}</a>
     </nav>
   </div>
-  <ProjectDemo kind={kind} />
-  <div class="container pb-12"><Button href="/contact/" variant="secondary">Discuss Your Project</Button></div>
+  <ProjectDemo kind={kind} title={project.exampleLabel} services={project.services} />
+  <div class="container pb-12"><Button href="/contact/" variant="secondary">Ask me about your business</Button></div>
 </BaseLayout>
